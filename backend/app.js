@@ -7,10 +7,24 @@ const app = express()
 app.use(morgan("dev"))
 app.use(express.json())
 app.use(cookieParser())
+
+const allowedOrigins = (
+    process.env.FRONTEND_URL || "http://localhost:5173"
+)
+    .split(",")
+    .map(origin => origin.trim());
+
 app.use(cors({
-    origin: "http://localhost:5173",
+    origin: function (origin, callback) {
+        if (!origin || allowedOrigins.includes(origin)) {
+            return callback(null, true);
+        }
+
+        return callback(new Error("Not allowed by CORS"));
+    },
     credentials: true
-}))
+}));
+
 
 /* require all the routes here */
 const authRouter = require("./src/routes/auth.routes")
