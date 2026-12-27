@@ -71,11 +71,3 @@ Odisha-Yatra/
 └── README.md
 ```
 
-*Note: The structure above illustrates the main project organization.*
-
-## ⚙️ Installation & Setup
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/chandankumargou
